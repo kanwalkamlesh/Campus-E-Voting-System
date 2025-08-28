@@ -35,3 +35,5 @@ The primary goal of this project is to design, develop, and implement a modern e
 - **Audit Trails**: Maintain a secure log of all critical activities for auditing purposes without compromising voter privacy.
 
 ---
+
+## this is a new comment
