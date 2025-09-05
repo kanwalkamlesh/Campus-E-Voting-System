@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus E-Voting System - Voter Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>Campus E-Voting</h2>
+            </div>
+            <div class="nav-menu">
+                <span class="user-info" id="userInfo">Welcome, Student!</span>
+                <button class="btn btn-secondary" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+    
+    <main class="main-content">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1 id="welcomeMessage">Welcome to Your Voting Dashboard</h1>
+                <p>Participate in ongoing elections and make your voice heard</p>
+            </div>
+            
+            <div class="elections-section">
+                <h2>Available Elections</h2>
+                <div class="elections-grid" id="electionsGrid">
+                    <!-- Elections will be dynamically loaded here -->
+                </div>
+            </div>
+            
+            <div class="voting-history">
+                <h2>Your Voting History</h2>
+                <div class="history-list" id="votingHistory">
+                    <!-- Voting history will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Voting Modal -->
+    <div id="votingModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalElectionTitle">Election Title</h3>
+                <button class="modal-close" onclick="closeVotingModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="candidates-list" id="candidatesList">
+                    <!-- Candidates will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeVotingModal()">Cancel</button>
+                <button class="btn btn-primary" id="castVoteBtn" onclick="showConfirmation()" disabled>Cast Vote</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirm Your Vote</h3>
+            </div>
+            <div class="modal-body">
+                <p id="confirmationText">Are you sure you want to vote for this candidate? This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeConfirmationModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="submitVote()">Confirm Vote</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Success Modal -->
+    <div id="successModal" class="modal" style="display: none;">
+        <div class="modal-content success-modal">
+            <div class="modal-header">
+                <h3>Vote Submitted Successfully!</h3>
+            </div>
+            <div class="modal-body">
+                <div class="success-icon">✓</div>
+                <p>Thank you for participating in the election. Your vote has been recorded securely.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeSuccessModal()">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

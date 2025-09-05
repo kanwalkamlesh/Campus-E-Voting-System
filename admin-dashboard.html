@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus E-Voting System - Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-page">
+    <nav class="navbar admin-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>Admin Dashboard</h2>
+            </div>
+            <div class="nav-menu">
+                <span class="user-info">Admin Panel</span>
+                <button class="btn btn-secondary" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" onclick="showSection('overview')">
+                    <span>📊</span> Overview
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('elections')">
+                    <span>🗳️</span> Elections
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('candidates')">
+                    <span>👥</span> Candidates
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('results')">
+                    <span>📈</span> Results
+                </a>
+            </nav>
+        </aside>
+        
+        <main class="admin-main">
+            <!-- Overview Section -->
+            <section id="overview" class="admin-section active">
+                <h1>Dashboard Overview</h1>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <h3 id="totalVoters">0</h3>
+                            <p>Registered Voters</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🗳️</div>
+                        <div class="stat-info">
+                            <h3 id="totalVotes">0</h3>
+                            <p>Total Votes Cast</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <h3 id="activeElections">0</h3>
+                            <p>Active Elections</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-info">
+                            <h3 id="participationRate">0%</h3>
+                            <p>Participation Rate</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="recent-activity">
+                    <h2>Recent Activity</h2>
+                    <div class="activity-list" id="recentActivity">
+                        <!-- Recent activities will be loaded here -->
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Elections Section -->
+            <section id="elections" class="admin-section">
+                <div class="section-header">
+                    <h1>Election Management</h1>
+                    <button class="btn btn-primary" onclick="showAddElectionModal()">
+                        + Create New Election
+                    </button>
+                </div>
+                
+                <div class="elections-table-container">
+                    <table class="data-table" id="electionsTable">
+                        <thead>
+                            <tr>
+                                <th>Election Title</th>
+                                <th>Status</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="electionsTableBody">
+                            <!-- Elections will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- Candidates Section -->
+            <section id="candidates" class="admin-section">
+                <div class="section-header">
+                    <h1>Candidate Management</h1>
+                    <button class="btn btn-primary" onclick="showAddCandidateModal()">
+                        + Add Candidate
+                    </button>
+                </div>
+                
+                <div class="filter-section">
+                    <select id="electionFilter" onchange="filterCandidates()">
+                        <option value="">All Elections</option>
+                        <!-- Options will be populated dynamically -->
+                    </select>
+                </div>
+                
+                <div class="candidates-grid" id="candidatesGrid">
+                    <!-- Candidates will be loaded here -->
+                </div>
+            </section>
+            
+            <!-- Results Section -->
+            <section id="results" class="admin-section">
+                <div class="section-header">
+                    <h1>Election Results</h1>
+                    <select id="resultsElectionSelect" onchange="loadResults()">
+                        <option value="">Select an Election</option>
+                        <!-- Options will be populated dynamically -->
+                    </select>
+                </div>
+                
+                <div class="results-container" id="resultsContainer">
+                    <div class="results-chart">
+                        <canvas id="resultsChart"></canvas>
+                    </div>
+                    <div class="results-table">
+                        <table class="data-table" id="resultsTable">
+                            <thead>
+                                <tr>
+                                    <th>Candidate</th>
+                                    <th>Votes</th>
+                                    <th>Percentage</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsTableBody">
+                                <!-- Results will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Add Election Modal -->
+    <div id="addElectionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Election</h3>
+                <button class="modal-close" onclick="closeAddElectionModal()">&times;</button>
+            </div>
+            <form id="addElectionForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="electionTitle">Election Title</label>
+                        <input type="text" id="electionTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="electionDescription">Description</label>
+                        <textarea id="electionDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startDate">Start Date</label>
+                            <input type="datetime-local" id="startDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="endDate">End Date</label>
+                            <input type="datetime-local" id="endDate" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddElectionModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Election</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Add Candidate Modal -->
+    <div id="addCandidateModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Candidate</h3>
+                <button class="modal-close" onclick="closeAddCandidateModal()">&times;</button>
+            </div>
+            <form id="addCandidateForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="candidateName">Candidate Name</label>
+                        <input type="text" id="candidateName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="candidateElection">Election</label>
+                        <select id="candidateElection" required>
+                            <option value="">Select an Election</option>
+                            <!-- Options will be populated dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="candidatePhoto">Photo</label>
+                        <input type="file" id="candidatePhoto" accept="image/*">
+                        <small>Upload candidate photo (optional)</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="candidateBio">Biography</label>
+                        <textarea id="candidateBio" rows="3" placeholder="Brief candidate biography..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddCandidateModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Candidate</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
